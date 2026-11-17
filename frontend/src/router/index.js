@@ -3,6 +3,7 @@ import { isAuthenticated, isAdmin, sessionReady } from '@/services/store'
 
 import Home from '@/views/Home.vue'
 import Login from '@/views/Login.vue'
+import Registro from '@/views/Registro.vue'
 import Dashboard from '@/views/Dashboard.vue'
 import ProductList from '@/views/ProductList.vue'
 import ProductNew from '@/views/ProductNew.vue'
@@ -28,6 +29,12 @@ const routes = [
     name: 'ingresar',
     component: Login,
     meta: { publico: true, seccion: 'Ingreso' }
+  },
+  {
+    path: '/registrar',
+    name: 'registrar',
+    component: Registro,
+    meta: { publico: true, seccion: 'Registro' }
   },
   {
     path: '/panel',
@@ -121,7 +128,7 @@ router.beforeEach(async (to) => {
   const autenticado = isAuthenticated.value
 
   if (to.meta.publico) {
-    if (autenticado && to.name === 'ingresar') {
+    if (autenticado && (to.name === 'ingresar' || to.name === 'registrar')) {
       return { name: 'panel' }
     }
     return true

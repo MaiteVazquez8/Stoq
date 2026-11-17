@@ -78,6 +78,51 @@ export const iniciarSesion = async ({ email, password }) => {
   }
 }
 
+// --- Registro de cuenta nueva ---
+// El perfil de aplicación lo crea el trigger handle_new_user con los datos de
+// raw_user_meta_data. Esta función NUNCA envía id_rol: el trigger asigna
+// operador (código 2) por defecto. La promoción a administrador es
+// manual (base de datos) y no puede pedirse desde la interfaz.
+export const registrarUsuario = async ({ nombre, email, password }) => {
+  const { data, error } = await supabase.auth.signUp({
+    email: String(email || '').trim(),
+    password,
+    options: {
+      data: {
+        nombre: String(nombre || '').trim()
+      }
+    }
+  })
+
+  if (error) {
+    return manejarErrorSupabase(error, 'registrar cuenta')
+  }
+
+  if (!data.user) {
+    return { success: false, error: 'No pudimos crear la cuenta.' }
+  }
+
+  // Si el proyecto exige confirmación de correo, Supabase no devuelve sesión.
+  if (!data.session) {
+    return { success: true, confirmacionPendiente: true }
+  }
+
+  // La sesión queda aplicada automáticamente (onAuthStateChange en store.js)
+  const { data: perfil, error: perfilError } = await obtenerPerfilPorAuthId(data.user.id)
+
+  if (perfilError) {
+    return manejarErrorSupabase(perfilError, 'obtener perfil de usuario')
+  }
+
+  return {
+    success: true,
+    confirmacionPendiente: false,
+    user: perfil
+      ? normalizarPerfil(perfil, data.user.email)
+      : { id: data.user.id, email: data.user.email, nombre: String(nombre || '').trim(), id_rol: 2, estado: 'activo' }
+  }
+}
+
 // --- Cierre de sesión ---
 export const cerrarSesion = async () => {
   const { error } = await supabase.auth.signOut()

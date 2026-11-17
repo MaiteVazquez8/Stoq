@@ -79,6 +79,11 @@
           <Button tipo="submit" bloque :cargando="cargando" texto-cargando="Ingresando…">
             Ingresar
           </Button>
+
+          <p class="ingreso__registro">
+            ¿Todavía no tenés cuenta?
+            <RouterLink :to="{ name: 'registrar' }">Creá una cuenta nueva</RouterLink>
+          </p>
         </form>
 
         <p class="texto-meta">Tu información, en tu espacio de trabajo.</p>
@@ -237,6 +242,8 @@ const olvidoContrasena = async () => {
 .ingreso__mostrar { font-size: 13px; color: var(--texto-secundario); }
 .ingreso__mostrar input { accent-color: var(--azul-500); }
 .ingreso__olvido { font-size: 14px; }
+.ingreso__registro { font-size: 14px; color: var(--texto-secundario); text-align: center; }
+.ingreso__registro a { font-weight: 500; }
 
 .ingreso__pie {
   padding: var(--esp-16) var(--esp-24) var(--esp-24);

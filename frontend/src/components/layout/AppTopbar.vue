@@ -8,7 +8,7 @@
       <span>{{ usuario ? usuario.nombre.split(' ')[0] : 'Invitada' }}</span>
       <span class="separador">·</span>
       <button type="button" class="enlace-tema" @click="cambiarTema">
-        <Icon :nombre="oscuro ? 'sol' : 'luna'" :tamano="14" />
+        <Icon :nombre="oscuro ? 'luna' : 'sol'" :tamano="14" />
         {{ oscuro ? 'Modo oscuro' : 'Modo claro' }}
       </button>
     </p>

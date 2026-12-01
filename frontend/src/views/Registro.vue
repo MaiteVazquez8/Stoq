@@ -7,7 +7,7 @@
 
       <div class="ingreso__barra-acciones">
         <button type="button" class="enlace-tema" @click="alternarTema">
-          <Icon :nombre="oscuro ? 'sol' : 'luna'" :tamano="14" />
+          <Icon :nombre="oscuro ? 'luna' : 'sol'" :tamano="14" />
           {{ oscuro ? 'Modo oscuro' : 'Modo claro' }}
         </button>
         <RouterLink class="enlace-volver" :to="{ name: 'inicio' }">

@@ -32,7 +32,7 @@ const enRangoFechas = (fechaHora, desdeDia, hastaDia) => {
   return t >= inicioDeDia(desdeDia).getTime() && t <= finDeDia(hastaDia).getTime()
 }
 
-// --- Estado de stock (RN11): se señala cuando el stock es MENOR al mínimo ---
+// --- Estado de stock: se señala cuando el stock es MENOR al mínimo ---
 export const estadoStock = (producto) => {
   if (!producto) return 'suficiente'
   if (producto.stock_actual <= 0) return 'agotado'
@@ -129,7 +129,7 @@ export const existenciasPorCategoria = async () => {
   return [...mapa.values()].sort((a, b) => b.unidades - a.unidades)
 }
 
-// --- Productos por debajo del mínimo o agotados (RN11) ---
+// --- Productos por debajo del mínimo o agotados ---
 export const productosQueNecesitanAtencion = async () => {
   const { data: productos } = await productService.getProductsActivos()
   return (productos ?? [])

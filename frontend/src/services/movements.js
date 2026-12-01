@@ -6,7 +6,7 @@
 //    en una única transacción). El usuario responsable es siempre el
 //    autenticado: no se acepta id_usuario como parámetro desde el cliente.
 //  · El historial es de solo lectura: no se ofrecen operaciones de
-//    modificación ni borrado de movimientos (RN10).
+//    modificación ni borrado de movimientos.
 // ============================================================================
 
 import { supabase, manejarErrorSupabase, extraerDatos } from './supabase'

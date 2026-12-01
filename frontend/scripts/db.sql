@@ -336,12 +336,12 @@ begin
     return json_build_object('success', false, 'error', 'Tipo de movimiento invÃ¡lido.');
   end if;
 
-  -- Validar cantidad (entero positivo, RN04)
+  -- Validar cantidad (entero positivo)
   if p_cantidad is null or p_cantidad <= 0 then
     return json_build_object('success', false, 'error', 'La cantidad debe ser un entero mayor a 0.');
   end if;
 
-  -- Validar motivo (RN12)
+  -- Validar motivo
   if p_motivo is null or char_length(trim(p_motivo)) = 0 then
     return json_build_object('success', false, 'error', 'El motivo del movimiento es obligatorio.');
   end if;
@@ -361,7 +361,7 @@ begin
     return json_build_object('success', false, 'error', 'El producto estÃ¡ inactivo. No se pueden registrar movimientos.');
   end if;
 
-  -- Validar salida contra stock disponible (RN05 / RF06)
+  -- Validar salida contra stock disponible
   if p_tipo_movimiento = 'Salida' and p_cantidad > v_stock_actual then
     return json_build_object(
       'success', false,
@@ -370,19 +370,19 @@ begin
     );
   end if;
 
-  -- Calcular nuevo stock (RN07)
+  -- Calcular nuevo stock
   if p_tipo_movimiento = 'Entrada' then
     v_stock_nuevo := v_stock_actual + p_cantidad;
   else
     v_stock_nuevo := v_stock_actual - p_cantidad;
   end if;
 
-  -- Actualizar stock del producto (RN07)
+  -- Actualizar stock del producto
   update public.productos
   set stock_actual = v_stock_nuevo
   where id_producto = p_id_producto;
 
-  -- Insertar movimiento con el usuario responsable autenticado (RN06)
+  -- Insertar movimiento con el usuario responsable autenticado
   insert into public.movimientos (
     id_producto, id_usuario, tipo_movimiento, cantidad, fecha_hora, motivo, observacion
   ) values (
@@ -400,7 +400,7 @@ begin
     'stock_nuevo', v_stock_nuevo
   );
 
--- RN08: si algo falla, ninguna de las dos operaciones queda aplicada.
+-- Si algo falla, ninguna de las dos operaciones queda aplicada.
 exception when others then
   return json_build_object(
     'success', false,
@@ -445,7 +445,7 @@ begin
   ) into v_tiene_movimientos;
 
   if v_tiene_movimientos then
-    -- Baja lÃ³gica: conservar el historial de movimientos (RN10)
+    -- Baja lógica: conservar el historial de movimientos
     update public.productos
     set activo = false
     where id_producto = p_id_producto;

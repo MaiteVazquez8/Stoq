@@ -1,4 +1,4 @@
-// Validaciones de formularios (RN03, RN04, RN05, RN12).
+// Validaciones de formularios.
 // Devuelven un objeto de errores por campo; si está vacío, el formulario es válido.
 // Las validaciones de negocio críticas (stock, permisos) se re-verifican
 // también en la base de datos (constraints + RPC); acá se valida formato y
@@ -86,7 +86,7 @@ export const validarProducto = (borrador, opciones = {}) => {
 }
 
 /**
- * Valida un movimiento de stock (RN04, RN05, RN12).
+ * Valida un movimiento de stock.
  */
 export const validarMovimiento = (borrador, producto) => {
   const errores = {}

@@ -122,7 +122,7 @@ const router = createRouter({
 })
 
 router.beforeEach(async (to) => {
-  // Esperar a conocer el estado real de la sesión (RN01)
+  // Esperar a conocer el estado real de la sesión
   await sessionReady
 
   const autenticado = isAuthenticated.value

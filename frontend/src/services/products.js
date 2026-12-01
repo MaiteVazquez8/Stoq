@@ -2,7 +2,7 @@
 // Stoq · Servicio de productos (CRUD + baja lógica)
 // ============================================================================
 // Reglas aplicadas acá:
-//  · El stock NO se modifica por edición (RN07): solo vía RPC registrar_movimiento.
+//  · El stock NO se modifica por edición: solo vía RPC registrar_movimiento.
 //  · SKU único validado en servidor (constraint) y pre-chequeado para dar un
 //    mensaje claro al usuario.
 //  · Los productos con historial no se eliminan: baja lógica vía RPC.
@@ -93,7 +93,7 @@ export const createProduct = async (datos) => {
   return { success: true, product: data }
 }
 
-// --- Actualizar producto (sin tocar stock_actual, RN07) ---
+// --- Actualizar producto (sin tocar stock_actual) ---
 export const updateProduct = async (idProducto, cambios) => {
   const { data: existente } = await getProductByCode(cambios.codigo)
   if (existente && existente.id_producto !== Number(idProducto)) {

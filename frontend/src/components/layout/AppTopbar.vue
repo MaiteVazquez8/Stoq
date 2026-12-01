@@ -15,6 +15,7 @@
 
     <div class="topbar__acciones">
       <button
+        ref="botonMenu"
         type="button"
         class="enlace-tema"
         :aria-expanded="menuAbierto ? 'true' : 'false'"
@@ -46,6 +47,7 @@ const route = useRoute()
 const router = useRouter()
 const menuAbierto = ref(false)
 const menu = ref(null)
+const botonMenu = ref(null)
 
 const usuario = computed(() => getCurrentUser())
 const rolNombre = computed(() => getUserRoleName())
@@ -62,9 +64,12 @@ const cerrarSesion = async () => {
 }
 
 const alHacerClicAfuera = (evento) => {
-  if (menuAbierto.value && menu.value && !menu.value.contains(evento.target)) {
-    menuAbierto.value = false
-  }
+  if (!menuAbierto.value) return
+  // El clic que ABRE el menú también burbujea hasta document: ignorarlo,
+  // si no, el menú se cerraría inmediatamente y no se podría cerrar sesión.
+  if (menu.value?.contains(evento.target)) return
+  if (botonMenu.value?.contains(evento.target)) return
+  menuAbierto.value = false
 }
 
 onMounted(() => document.addEventListener('click', alHacerClicAfuera))

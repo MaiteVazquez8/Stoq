@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="pila--24">
     <PageHeader
       titulo="Registrar movimiento"
       subtitulo="Cada entrada o salida actualiza el stock y queda en el historial."

@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="pila--24">
     <PageHeader
       v-if="producto"
       titulo="Editar producto"

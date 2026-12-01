@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="pila--24">
     <PageHeader
       titulo="Nuevo producto"
       subtitulo="Sumá un producto a tu catálogo. Los campos con * son obligatorios."
